@@ -20,7 +20,7 @@ let language, ui, listed, alertText;
 function setLanguage(next) {
   language = document.documentElement.lang = next;
   ui = messages[next];
-  document.title = `Julekart – ${ui.subtitle}`;
+  document.title = `Julesangkart – ${ui.subtitle}`;
   for (const id of ["subtitle", "hint", "credit", "instructions"]) $(id).textContent = ui[id];
   const toggle = $("language");
   toggle.lang = next === "nb" ? "en" : "nb";

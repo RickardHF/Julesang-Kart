@@ -231,15 +231,17 @@ footer a { color: var(--quiet); font-size: 13px; text-decoration: none; pointer-
   .light span { font-size: 13px }
   footer p { font-size: 14px }
 }
-@media (max-width: 460px) {
+@media (max-width: 510px) {
   :root { --edge: 14px }
   #index { padding: 0 10px }
   #language svg { display: none }
-}
-@media (max-width: 375px) {
-  #index span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
   .brand { gap: 6px }
   .brand img { width: 30px }
+  h1 { font-size: clamp(26px, 17vw - 40px, 36px) }
+}
+@media (max-width: 384px) {
+  #index span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  h1 { font-size: 8vw }
 }
 @media (max-height: 570px) {
   #panel { max-height: 54%; width: calc(100% - 90px); border-radius: 0 16px 0 0 }

@@ -314,5 +314,119 @@
     "note": "Lasse Lindbom fikk ideen til refrenget på en novembertur i Stockholm i 1987. I EMI-studioet i Skärmarbrink skrev han og Niklas Strömstedt ferdig låten mens lydteknikeren ventet.",
     "noteEn": "The chorus came to Lasse Lindbom on a November walk in Stockholm in 1987. He and Niklas Strömstedt finished writing the song at EMI’s studio in Skärmarbrink while the sound engineer waited.",
     "source": "https://www.allas.se/noje/lasse-lindbom-har-skrivit-sveriges-mest-spelade-jullat-sa-mycket-pengar-far-han-inte-rik/11686581"
+  },
+  {
+    "id": "nordnorsk-julesalme",
+    "title": "Nordnorsk julesalme",
+    "place": "Saltdal bygdetun",
+    "coordinates": [15.4281, 67.101],
+    "connection": "innspilling",
+    "precision": "sted",
+    "note": "Trygve Hoff avsluttet «Lyset i mørketida» med denne salmen 22. desember 1985. På Saltdal bygdetun filmet NRK hvordan folk gjorde gården klar til jul i gamle dager.",
+    "noteEn": "Trygve Hoff closed his TV Advent series “Lyset i mørketida” with this hymn on 22 December 1985. At Saltdal’s open-air museum, NRK filmed how people used to prepare a farm for Christmas.",
+    "source": "https://tv.nrk.no/serie/lyset-i-moerketida/sesong/1",
+    "sourceExtra": "https://no.wikipedia.org/wiki/Nordnorsk_julesalme"
+  },
+  {
+    "id": "varres-jul",
+    "title": "Vårres jul",
+    "place": "Trondheim",
+    "coordinates": [10.4094, 63.3868],
+    "connection": "innspilling",
+    "precision": "sted",
+    "note": "Hans Rotmo brukte to uker på å skrive fjorten juleviser i 1979. Året etter tok det bare fem dager i Nidaros Studio i Trondheim å spille inn hele plata, med «Vårres jul» som tittelsang.",
+    "noteEn": "Hans Rotmo wrote fourteen Christmas songs in two weeks in 1979. The following year, it took just five days at Nidaros Studio in Trondheim to record the whole album, including this title track.",
+    "source": "https://www.platekompaniet.no/musikk/cd/viser/hans-rotmo-varres-jul-revidert-1990-cd",
+    "sourceExtra": "https://snl.no/Nidaros_Studio"
+  },
+  {
+    "id": "mer-jul",
+    "title": "Mer jul",
+    "place": "Stockholm",
+    "coordinates": [18.101, 59.335],
+    "connection": "innspilling",
+    "precision": "omtrentlig",
+    "note": "Adolphson & Falk trodde sangen bare skulle spilles én gang, i sesongavslutningen av radioprogrammet «Eldorado» i 1981. De spilte den inn med to spolebåndopptakere i Studio 31, et studio beregnet på tale.",
+    "noteEn": "Adolphson & Falk expected the song to air just once, on the final “Eldorado” radio show of 1981. They recorded it on two reel-to-reel machines in Studio 31, a room intended for speech.",
+    "source": "https://adolphsonfalk.se/mer-jul-fyller-40-ar/",
+    "sourceExtra": "https://swedishcanon.org/sv/verk/radiohuset/"
+  },
+  {
+    "id": "julen-har-bragt-velsignet-bud",
+    "title": "Julen har bragt velsignet bud",
+    "place": "Lynge ved Sorø",
+    "coordinates": [11.565, 55.4],
+    "connection": "inspirasjon",
+    "precision": "omtrentlig",
+    "note": "Rett før jul i 1839 ba presten J.F. Fenger i Lynge vennen B.S. Ingemann om en julesang for barn. Få dager senere sendte Ingemann seks vers til prestegården. C.E.F. Weyse slo dem sammen to og to da han skrev melodien.",
+    "noteEn": "Just before Christmas in 1839, J.F. Fenger, the pastor in Lynge, asked his friend B.S. Ingemann for a children’s carol. Six verses arrived at the parsonage days later. C.E.F. Weyse paired them into three when he wrote the tune.",
+    "source": "https://hojskolesangbogen.dk/om-sangbogen/historier-om-sangene/j-l/julen-har-bragt-velsignet-bud"
+  },
+  {
+    "id": "carol-of-the-bells",
+    "title": "Carol of the Bells",
+    "place": "Tulchyn",
+    "coordinates": [28.85, 48.674],
+    "connection": "arrangement",
+    "precision": "omtrentlig",
+    "note": "I Tulchyn arbeidet Mykola Leontovytsj med korsatsen til den ukrainske nyttårssangen «Sjtsjedryk». De fire tonene som går igjen, minnet Peter Wilhousky om klokker. Slik fikk han ideen til den engelske juleteksten.",
+    "noteEn": "In Tulchyn, Mykola Leontovych worked on his choral setting of the Ukrainian New Year song “Shchedryk”. Its repeating four notes sounded like bells to Peter Wilhousky, giving him the idea for the English Christmas lyrics.",
+    "source": "https://kyivindependent.com/from-a-ukrainian-village-to-home-alone-carol-of-the-bells/"
+  },
+  {
+    "id": "feliz-navidad",
+    "title": "Feliz Navidad",
+    "place": "Los Angeles",
+    "coordinates": [-118.25, 34.05],
+    "connection": "latskriving",
+    "precision": "omtrentlig",
+    "note": "Mens José Feliciano jobbet med juleplata si i Los Angeles i 1970, savnet han familien i New York og Puerto Rico. Da produsenten ba om en ny sang, svarte Feliciano med en julehilsen på både spansk og engelsk.",
+    "noteEn": "Working on a Christmas album in Los Angeles in 1970, José Feliciano missed his family in New York and Puerto Rico. When his producer asked for a new song, Feliciano answered with a Christmas greeting in both Spanish and English.",
+    "source": "https://www.grammy.com/news/for-the-record-jose-feliciano-feliz-navidad-christmas-classic-50th-anniversary-story-making/"
+  },
+  {
+    "id": "happy-xmas-war-is-over",
+    "title": "Happy Xmas (War Is Over)",
+    "place": "New York",
+    "coordinates": [-73.98, 40.765],
+    "connection": "latskriving",
+    "precision": "omtrentlig",
+    "note": "Yoko Ono forteller at hun og John Lennon fikk ideen til en julesang over frokosten på et hotellrom i New York i juli 1971. Da de var ferdige med morgenkaffen, var sangen klar.",
+    "noteEn": "Yoko Ono recalled that she and John Lennon thought of writing a Christmas song over breakfast in a New York hotel room in July 1971. By the time they finished their morning coffee, they had the song.",
+    "source": "https://www.johnlennon.com/music/singles/happy-xmas-war-is-over/"
+  },
+  {
+    "id": "have-yourself-a-merry-little-christmas",
+    "title": "Have Yourself a Merry Little Christmas",
+    "place": "Birmingham, Alabama",
+    "coordinates": [-86.795, 33.496],
+    "connection": "latskriving",
+    "precision": "omtrentlig",
+    "note": "I Birmingham holdt Hugh Martin på å gi opp melodien til en julescene i «Meet Me in St. Louis». Etter oppmuntring fra Ralph Blane satte han seg ved pianoet igjen. Judy Garland sang resultatet i filmen fra 1944.",
+    "noteEn": "In Birmingham, Hugh Martin nearly abandoned a tune for a Christmas scene in “Meet Me in St. Louis”. Encouraged by Ralph Blane, he went back to the piano. Judy Garland sang the result in the 1944 film.",
+    "source": "https://bhamnow.com/2019/12/25/did-you-know-the-song-have-yourself-a-merry-little-christmas-was-written-in-birmingham/"
+  },
+  {
+    "id": "rockin-around-the-christmas-tree",
+    "title": "Rockin’ Around the Christmas Tree",
+    "place": "Nashville",
+    "coordinates": [-86.792, 36.1492],
+    "connection": "innspilling",
+    "precision": "sted",
+    "note": "Det var oktober i 1958, men juletreet var allerede på plass i Quonset Hut Studio i Nashville. Tretten år gamle Brenda Lee sang mens musikerne spilte, slik at hele opptaket ble til på én gang.",
+    "noteEn": "It was October 1958, but the Christmas tree was already up at Nashville’s Quonset Hut Studio. Thirteen-year-old Brenda Lee sang live with the musicians rather than adding her voice afterwards.",
+    "source": "https://www.grammy.com/news/brenda-lee-rockin-around-the-christmas-tree-interview-feature/"
+  },
+  {
+    "id": "all-i-want-for-christmas-is-you",
+    "title": "All I Want for Christmas Is You",
+    "place": "New York",
+    "coordinates": [-73.9877, 40.7663],
+    "connection": "innspilling",
+    "precision": "omtrentlig",
+    "note": "Mariah Carey pyntet studioet til jul midt på sommeren. I august 1994 spilte hun inn sangen hun hadde skrevet sammen med Walter Afanasieff, i The Hit Factory i New York.",
+    "noteEn": "Mariah Carey had the studio decorated for Christmas in the middle of summer. In August 1994 she recorded the song she had written with Walter Afanasieff at The Hit Factory in New York.",
+    "source": "https://secretnyc.co/how-all-i-want-for-christmas-song-was-made-in-nyc/",
+    "sourceExtra": "https://www.grammy.com/news/mariah-careys-all-i-want-christmas-you-hits-no-1-25-years-after-its-initial-release/"
   }
 ]

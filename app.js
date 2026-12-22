@@ -429,6 +429,8 @@ function bind() {
     const delta = event.deltaY * (event.deltaMode ? 16 : 1);
     navigate(() => atlas.zoomAt(Math.exp(-Math.sign(delta) * Math.min(.45, Math.abs(delta) * .0025)), event.clientX, event.clientY));
   }, { passive: false });
+  // Pointerup already handles the tap. Don't click a control moved under it by the sheet.
+  map.addEventListener("touchend", event => event.preventDefault(), { passive: false });
   map.onpointerdown = event => {
     if (event.button !== 0 || pointers.size >= 2) return;
     map.setPointerCapture(event.pointerId);

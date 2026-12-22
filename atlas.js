@@ -31,7 +31,7 @@ async function texture(name) {
     const { data } = ctx.getImageData(0, 0, image.width, height);
     for (let i = 0; i < data.length; i += 4) pixels[y * image.width + i / 4] = data[i];
   }
-  return { pixels, width: image.width };
+  return { pixels, width: image.width, height: image.height };
 }
 
 function polygons(collection) {
@@ -79,9 +79,9 @@ export async function createAtlas(canvas, ice) {
     projection.translate([width / 2, height / 2])
       .clipExtent([[-20, -20], [width + 20, height + 20]]);
     scale = Math.min(height * 2.84, width * 4.45);
-    // Even at the widest setting, the horizon lies beyond all four corners.
-    camera.min = Math.max(.6, Math.hypot(width, height) * .54 / scale);
-    camera.max = Math.max(10, camera.min * 3);
+    // At the widest setting, the whole globe fits with some space around it.
+    camera.min = Math.min(width, height) * .35 / scale;
+    camera.max = 10;
     move(camera.center, camera.zoom);
   }
 
@@ -99,9 +99,14 @@ export async function createAtlas(canvas, ice) {
     move([lon - dx * unit / Math.max(.1, Math.cos(lat * radians)), lat + dy * unit], camera.zoom);
   }
 
+  // Points off the globe, or close to its edge, make unusable zoom anchors.
+  const anchors = (x, y) => Math.hypot(x - width / 2, y - height / 2) < projection.scale() * .9;
+  const horizonVisible = () => projection.scale() < Math.hypot(width, height) / 2;
+
   function zoomAt(factor, x = width / 2, y = height / 2) {
-    const target = projection.invert([x, y]);
+    const target = anchors(x, y) && projection.invert([x, y]);
     move(camera.center, camera.zoom * factor);
+    if (!target || !anchors(x, y)) return;
     const [lon, lat] = camera.center;
     const [afterLon, afterLat] = projection.invert([x, y]);
     move([lon + target[0] - afterLon, lat + target[1] - afterLat], camera.zoom);
@@ -121,7 +126,8 @@ export async function createAtlas(canvas, ice) {
     const surface = relief.getContext("2d");
     const frame = surface.createImageData(relief.width, relief.height);
     const data = frame.data;
-    const span = 12;
+    // The projection curves sharply at the horizon, so sample it more often.
+    const span = horizonVisible() ? 4 : 12;
     let i = 0;
     for (let y = 0; y < relief.height; y++) {
       let [lon, lat] = projection.invert([0, y * step]);
@@ -135,7 +141,7 @@ export async function createAtlas(canvas, ice) {
           const v = 90 - (lat + dy * j);
           const value = u >= 170 && u < 225 && v >= 15 && v < 42
             ? nordic.pixels[Math.floor((v - 15) * 60) * nordic.width + Math.floor((u - 170) * 60)]
-            : global.pixels[Math.floor(v * global.width / 360) * global.width + Math.floor(u * global.width / 360)];
+            : global.pixels[Math.min(global.height - 1, Math.floor(v * global.width / 360)) * global.width + Math.floor(u * global.width / 360)];
           const light = Math.max(-23, (value - 206) * .72);
           data[i++] = 24 + light * .72;
           data[i++] = 53 + light;
@@ -156,7 +162,7 @@ export async function createAtlas(canvas, ice) {
   function draw(moving, occupied, language) {
     ctx.clearRect(0, 0, width, height);
     paths.clear();
-    const extent = Math.asin(Math.hypot(width, height) / (2 * projection.scale())) / radians + 1;
+    const extent = Math.asin(Math.min(1, Math.hypot(width, height) / (2 * projection.scale()))) / radians + 1;
     const latitude = camera.center[1];
     const visible = part => part.south <= latitude + extent && part.north >= latitude - extent;
     const path = geoPath(projection);
@@ -188,9 +194,22 @@ export async function createAtlas(canvas, ice) {
     ctx.lineWidth = .65;
     ctx.strokeStyle = "rgba(165,208,255,.13)";
     ctx.stroke(net);
+    if (horizonVisible()) drawSpace();
     drawLabels(occupied, language);
     lit = null;
     highlight.clearRect(0, 0, width, height);
+  }
+
+  function drawSpace() {
+    const globe = new Path2D();
+    globe.arc(width / 2, height / 2, projection.scale(), 0, 2 * Math.PI);
+    const space = new Path2D(globe);
+    space.rect(0, 0, width, height);
+    ctx.fillStyle = "rgba(1,5,14,.75)";
+    ctx.fill(space, "evenodd");
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = "rgba(165,208,255,.35)";
+    ctx.stroke(globe);
   }
 
   function drawLabels(occupied, language) {

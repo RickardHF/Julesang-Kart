@@ -79,27 +79,28 @@ svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-l
   position: absolute;
   content: "";
   display: block;
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   pointer-events: none;
-  background: #fffbd2;
-  box-shadow: 0 0 4px 2px #ffdf7b, 0 0 11px 4px #ffb62cb5, 0 0 21px 9px #fa86273d;
+  background: #f0e6b8;
+  box-shadow: 0 0 3px 1px #ffdf7bb0, 0 0 8px 3px #ffb62c70, 0 0 15px 6px #fa862724;
 }
 .light::before {
-  width: 94px;
-  height: 94px;
-  background: radial-gradient(#ffa32282, #ff981f27 32%, transparent 70%);
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(#ffa32250, #ff981f18 32%, transparent 70%);
   box-shadow: none;
   animation: glow 4.7s ease-in-out infinite alternate;
   animation-delay: var(--delay);
 }
 @keyframes glow { from { opacity: .58 } to { opacity: 1 } }
 .light.active { z-index: 2 }
+.light.active::before { width: 94px; height: 94px; background: radial-gradient(#ffa32282, #ff981f27 32%, transparent 70%) }
 .light.active::after {
-  transform: scale(1.35);
+  transform: scale(1.75);
   background: #fffff5;
-  box-shadow: 0 0 4px 2px #ffed92, 0 0 13px 6px #ffc54d, 0 0 27px 13px #ffa43169;
+  box-shadow: 0 0 3px 1.5px #ffed92, 0 0 10px 4.5px #ffc54d, 0 0 21px 10px #ffa43169;
 }
 .light span {
   position: absolute;

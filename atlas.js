@@ -1,4 +1,5 @@
 import { feature, geoDistance, geoGraticule, geoOrthographic, geoPath, mesh } from "./assets/geo.js";
+import { createSky } from "./space.js";
 
 const radians = Math.PI / 180;
 const home = [14.5, 62.6];
@@ -64,13 +65,14 @@ export async function createAtlas(canvas, ice) {
   const relief = document.createElement("canvas");
   const paths = new Map();
   const camera = { center: home, zoom: 1 };
-  let width, height, scale, ratio, lakePath, lit;
+  let width, height, scale, ratio, lakePath, lit, sky;
   const clamp = (n, min, max) => Math.max(min, Math.min(n, max));
 
   function resize() {
     width = Math.max(1, canvas.clientWidth);
     height = Math.max(1, canvas.clientHeight);
     ratio = Math.min(devicePixelRatio, 2);
+    sky = null;
     for (const layer of [canvas, ice]) {
       layer.width = Math.round(width * ratio);
       layer.height = Math.round(height * ratio);
@@ -201,14 +203,27 @@ export async function createAtlas(canvas, ice) {
   }
 
   function drawSpace() {
+    sky ??= createSky(width, height, ratio);
+    const x = width / 2, y = height / 2, radius = projection.scale();
     const globe = new Path2D();
-    globe.arc(width / 2, height / 2, projection.scale(), 0, 2 * Math.PI);
+    globe.arc(x, y, radius, 0, 2 * Math.PI);
     const space = new Path2D(globe);
     space.rect(0, 0, width, height);
-    ctx.fillStyle = "rgba(1,5,14,.75)";
-    ctx.fill(space, "evenodd");
+    ctx.save();
+    ctx.clip(space, "evenodd");
+    ctx.drawImage(sky, 0, 0, width, height);
+
+    const outer = radius + clamp(radius * .12, 16, 56);
+    const air = ctx.createRadialGradient(x, y, radius, x, y, outer);
+    air.addColorStop(0, "#80cfffa6");
+    air.addColorStop(.12, "#529cff47");
+    air.addColorStop(.42, "#3776dc18");
+    air.addColorStop(1, "#3776dc00");
+    ctx.fillStyle = air;
+    ctx.fillRect(x - outer, y - outer, outer * 2, outer * 2);
+    ctx.restore();
     ctx.lineWidth = 1.2;
-    ctx.strokeStyle = "rgba(165,208,255,.35)";
+    ctx.strokeStyle = "#c2ecffb0";
     ctx.stroke(globe);
   }
 
@@ -231,6 +246,8 @@ export async function createAtlas(canvas, ice) {
       const half = ctx.measureText(text).width / 2;
       const box = [px - half, py - 10, px + half, py + 10];
       if (box[0] < 8 || box[2] > width - 8 || py < 24 || py > height - 24) continue;
+      // Keep the farthest corner of the label inside Earth's rim.
+      if (Math.hypot(Math.abs(px - width / 2) + half, Math.abs(py - height / 2) + 10) > projection.scale()) continue;
       if (occupied.some(([l, t, r, b]) => l < box[2] + 7 && r > box[0] - 7 && t < py + 16 && b > py - 16)) continue;
       occupied.push(box);
       ctx.fillStyle = ocean ? "#8db8d08a" : "#c0d6e6b8";

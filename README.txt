@@ -38,7 +38,7 @@ GitHub Pages
 ------------
 
 1. Place the contents of this folder at the root of the branch to
-   publish, including index.html, styles.css, app.js, atlas.js,
+   publish, including index.html, styles.css, app.js, atlas.js, space.js,
    languages.js, songs.json, .nojekyll and the entire assets/ folder.
 2. In the repository, open Settings > Pages. Under Build and deployment,
    choose Deploy from a branch. Select the branch and / (root), then Save.
